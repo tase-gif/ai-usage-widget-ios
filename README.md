@@ -24,3 +24,5 @@ GitHub Actions generates the Xcode project with XcodeGen on macOS, runs the pars
 swiftc Shared/UsagePayload.swift Shared/RefreshSchedule.swift Tests/ParserChecks.swift -o /tmp/AIUsageParserChecks
 /tmp/AIUsageParserChecks
 ```
+
+The small widget shows needle meters for Muse, Codex, and Pool.
