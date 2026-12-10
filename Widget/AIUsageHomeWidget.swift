@@ -33,9 +33,18 @@ private struct UsageWidgetView: View {
     let entry: UsageEntry
 
     var body: some View {
+        if family == .systemSmall {
+            SmallUsageMeters(rows: entry.reading?.payload.rows ?? [])
+                .containerBackground(for: .widget) { SmallUsageMeters.backdrop }
+        } else {
+            mediumContent
+        }
+    }
+
+    private var mediumContent: some View {
         Group {
             if let reading = entry.reading {
-                VStack(alignment: .leading, spacing: family == .systemSmall ? 5 : 4) {
+                VStack(alignment: .leading, spacing: 4) {
                     ForEach(reading.payload.rows) { row in
                         VStack(alignment: .leading, spacing: 2) {
                             HStack {
@@ -44,13 +53,11 @@ private struct UsageWidgetView: View {
                                 Text(row.percentage).fontWeight(.bold).monospacedDigit()
                             }
                             .font(.caption)
-                            UsageBar(row: row, height: family == .systemSmall ? 3 : 4)
-                            if family == .systemMedium {
-                                Text((row.name == "Pool" ? row.note : row.resetText) ?? "—")
-                                    .font(.caption2)
-                                    .foregroundStyle(.secondary)
-                                    .lineLimit(1)
-                            }
+                            UsageBar(row: row, height: 4)
+                            Text((row.name == "Pool" ? row.note : row.resetText) ?? "—")
+                                .font(.caption2)
+                                .foregroundStyle(.secondary)
+                                .lineLimit(1)
                         }
                     }
                     Text("Updated \(reading.payload.updated) JST")
