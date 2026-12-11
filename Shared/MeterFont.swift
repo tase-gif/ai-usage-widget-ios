@@ -1,26 +1,16 @@
-import CoreGraphics
-import CoreText
-import Foundation
 import SwiftUI
+import UIKit
 
 enum MeterFont {
-    private static let registeredName: String? = {
-        guard let data = Data(base64Encoded: encodedFont, options: .ignoreUnknownCharacters),
-              let provider = CGDataProvider(data: data as CFData),
-              let font = CGFont(provider),
-              let name = font.postScriptName,
-              CTFontManagerRegisterGraphicsFont(font, nil)
-        else { return nil }
-        return name as String
-    }()
-
     static func font(size: CGFloat) -> Font {
-        if let registeredName {
-            return .custom(registeredName, fixedSize: size)
+        let name = "Exo2-Italic"
+        if UIFont(name: name, size: size) != nil {
+            return .custom(name, fixedSize: size)
         }
         return .system(size: size, weight: .heavy).italic()
     }
 
+    // Input for the widget target's font resource build script.
     private static let encodedFont = """
     AAEAAAAQAQAABAAAR0RFRgAaABEAAA20AAAAHEdQT1NEdkx1AAAN0AAAACBHU1VCuPq49AAADfAAAAAqT1MvMmEQ/FkAAAGI
     AAAAYFNUQVTmNcwgAAAOHAAAAEBjbWFwQRLiGwAAAkAAAABsZ2FzcAAAABAAAA2sAAAACGdseWahxL1WAAAC5AAACN5oZWFk

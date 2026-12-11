@@ -44,6 +44,31 @@ targets:
         CODE_SIGN_ENTITLEMENTS: Widget/AIUsageWidgetExtension.entitlements
         APPLICATION_EXTENSION_API_ONLY: YES
         SKIP_INSTALL: YES
+    postBuildScripts:
+      - name: Bundle Exo 2 meter font
+        inputFiles:
+          - $(SRCROOT)/Shared/MeterFont.swift
+        outputFiles:
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/Exo2-Italic.ttf
+        script: |
+          set -eu
+          /usr/bin/python3 - "$SCRIPT_INPUT_FILE_0" "$SCRIPT_OUTPUT_FILE_0" <<'PYTHON'
+          import base64
+          import re
+          import sys
+          from pathlib import Path
+
+          source, output = map(Path, sys.argv[1:])
+          match = re.search(r'\bencodedFont\s*=\s*"""([A-Za-z0-9+/=\s]+)"""',
+                            source.read_text(encoding="utf-8"))
+          if match is None:
+              raise SystemExit("Missing or invalid encodedFont in MeterFont.swift")
+          font = base64.b64decode("".join(match[1].split()), validate=True)
+          if len(font) != 3676:
+              raise SystemExit("Expected a 3676-byte Exo 2 font")
+          output.parent.mkdir(parents=True, exist_ok=True)
+          output.write_bytes(font)
+          PYTHON
 schemes:
   AIUsageWidget:
     build:
