@@ -1,12 +1,12 @@
 # AIUsageWidget
 
-AIUsageWidget is a native iPhone app and Home Screen widget for remaining Muse and Codex usage and FreeLLMAPI Pool status. It supports iOS 17 and later.
+AIUsageWidget is a native iPhone app and Home Screen widget for remaining Muse and Codex usage and FreeLLMAPI capacity split into cdPool and txPool. It supports iOS 17 and later.
 
 ## Install with SideStore
 
 1. From a successful **Build unsigned IPA** Actions run, download the **AIUsageWidget-unsigned** artifact and extract the IPA. You can also download **AIUsageWidget-unsigned.ipa** directly from a GitHub Release tagged `build-<run>-<attempt>`.
 2. Open the IPA in SideStore and keep the widget extension when prompted.
-3. Touch and hold the Home Screen, choose **Edit → Add Widget**, and search for **AI Usage**. Choose small for compact rows or medium for reset times and the Pool note.
+3. Touch and hold the Home Screen, choose **Edit → Add Widget**, and search for **AI Usage**. Choose small for four needle meters or medium for reset times and pool notes.
 
 ## Data and refresh
 
@@ -25,4 +25,6 @@ swiftc Shared/UsagePayload.swift Shared/RefreshSchedule.swift Tests/ParserChecks
 /tmp/AIUsageParserChecks
 ```
 
-The small widget shows needle meters for Muse, Codex, and Pool.
+## Usage collector
+
+`Collector/update_usage.py` is the replacement for `~/workspace/tools/usage-widget/update_usage.py` on the collector host. Deploy it alongside the existing `drive-state.json` to keep the Drive file ID. Run with `--local-only` to verify the resulting `usage.json` before publishing. The two percentages use the configured OVH hourly quota and the Kilo shared quota; enabled models with no known hourly quota are counted in the catalog totals only.

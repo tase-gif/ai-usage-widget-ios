@@ -45,19 +45,12 @@ private struct UsageWidgetView: View {
         Group {
             if let reading = entry.reading {
                 VStack(alignment: .leading, spacing: 4) {
-                    ForEach(reading.payload.rows) { row in
-                        VStack(alignment: .leading, spacing: 2) {
-                            HStack {
-                                Text(row.name).fontWeight(.semibold)
-                                Spacer(minLength: 4)
-                                Text(row.percentage).fontWeight(.bold).monospacedDigit()
-                            }
-                            .font(.caption)
-                            UsageBar(row: row, height: 4)
-                            Text((row.name == "Pool" ? row.note : row.resetText) ?? "—")
-                                .font(.caption2)
-                                .foregroundStyle(.secondary)
-                                .lineLimit(1)
+                    ForEach(reading.payload.rows.prefix(2)) { row in
+                        usageRow(row, detail: row.resetText)
+                    }
+                    HStack(alignment: .top, spacing: 12) {
+                        ForEach(reading.payload.rows.dropFirst(2)) { row in
+                            usageRow(row, detail: row.note)
                         }
                     }
                     Text("Updated \(reading.payload.updated) JST")
@@ -76,6 +69,22 @@ private struct UsageWidgetView: View {
         .environment(\.colorScheme, .dark)
         .containerBackground(for: .widget) { Color(white: 0.067) }
     }
+
+    private func usageRow(_ row: UsageRow, detail: String?) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            HStack {
+                Text(row.name).fontWeight(.semibold)
+                Spacer(minLength: 4)
+                Text(row.percentage).fontWeight(.bold).monospacedDigit()
+            }
+            .font(.caption)
+            UsageBar(row: row, height: 4)
+            Text(detail ?? "—")
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+        }
+    }
 }
 
 @main
@@ -85,7 +94,7 @@ struct AIUsageHomeWidget: Widget {
             UsageWidgetView(entry: entry)
         }
         .configurationDisplayName("AI Usage")
-        .description("Remaining usage for Muse, Codex, and Pool.")
+        .description("Remaining usage for Muse, Codex, cdPool, and txPool.")
         .supportedFamilies([.systemSmall, .systemMedium])
         .contentMarginsDisabled()
     }

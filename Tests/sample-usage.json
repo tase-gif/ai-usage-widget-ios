@@ -7,9 +7,6 @@
   "codex_left": 91,
   "codex_reset": "12/9 22:31",
   "codex_asof": "12/9 17:45",
-  "pool_status": "OK",
-  "pool_models": 326,
-  "pool_text": "Pool OK (326 models)",
   "services": [
     {
       "name": "Muse",
@@ -24,10 +21,17 @@
       "note": ""
     },
     {
-      "name": "Pool",
+      "name": "cdPool",
+      "left": "81",
+      "reset": "",
+      "note": "cdPool OK (7 models)",
+      "status": "OK"
+    },
+    {
+      "name": "txPool",
       "left": "100",
       "reset": "",
-      "note": "Pool OK (326 models)",
+      "note": "txPool OK (13 models)",
       "status": "OK"
     }
   ]

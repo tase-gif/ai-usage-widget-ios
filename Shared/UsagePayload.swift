@@ -31,7 +31,8 @@ struct UsagePayload: Decodable {
         case claudeLeft = "claude_left", claudeReset = "claude_reset"
         case claudeExtraLeft = "claude_extra_left"
         case codexLeft = "codex_left", codexReset = "codex_reset"
-        case poolStatus = "pool_status", poolModels = "pool_models", poolText = "pool_text"
+        case cdPoolLeft = "cdpool_left", cdPoolNote = "cdpool_text"
+        case txPoolLeft = "txpool_left", txPoolNote = "txpool_text"
     }
 
     private static func decodeLeft<Key: CodingKey>(
@@ -70,7 +71,7 @@ struct UsagePayload: Decodable {
         updated = try values.decode(String.self, forKey: .updated)
         if let services = try? values.decode([Service].self, forKey: .services),
            !services.isEmpty {
-            rows = ["Muse", "Codex", "Pool"].map { name in
+            rows = ["Muse", "Codex", "cdPool", "txPool"].map { name in
                 let service = services.first { $0.name == name }
                 return UsageRow(name: name, left: service?.left, reset: service?.reset, note: service?.note)
             }
@@ -78,18 +79,6 @@ struct UsagePayload: Decodable {
         }
 
         let extra = try values.decodeIfPresent(Double.self, forKey: .claudeExtraLeft)
-        let status = try values.decodeIfPresent(String.self, forKey: .poolStatus)
-        let models = try values.decodeIfPresent(Int.self, forKey: .poolModels)
-        let poolText = try values.decodeIfPresent(String.self, forKey: .poolText)
-        let poolNote = poolText ?? status.map { status in
-            "Pool \(status)" + (models.map { " (\($0) models)" } ?? "")
-        }
-        let poolLeft: Double?
-        switch status {
-        case "OK": poolLeft = 100
-        case "DOWN": poolLeft = 0
-        default: poolLeft = nil
-        }
         rows = [
             UsageRow(name: "Muse",
                      left: try Self.decodeLeft(from: values, forKey: .claudeLeft),
@@ -99,7 +88,12 @@ struct UsagePayload: Decodable {
                      left: try Self.decodeLeft(from: values, forKey: .codexLeft),
                      reset: try values.decodeIfPresent(String.self, forKey: .codexReset),
                      note: nil),
-            UsageRow(name: "Pool", left: poolLeft, reset: nil, note: poolNote)
+            UsageRow(name: "cdPool",
+                     left: try Self.decodeLeft(from: values, forKey: .cdPoolLeft),
+                     reset: nil, note: try values.decodeIfPresent(String.self, forKey: .cdPoolNote)),
+            UsageRow(name: "txPool",
+                     left: try Self.decodeLeft(from: values, forKey: .txPoolLeft),
+                     reset: nil, note: try values.decodeIfPresent(String.self, forKey: .txPoolNote))
         ]
     }
 }

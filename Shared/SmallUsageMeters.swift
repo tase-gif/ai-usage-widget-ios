@@ -5,9 +5,10 @@ struct SmallUsageMeters: View {
     let rows: [UsageRow]
 
     private static let meters: [Meter] = [
-        Meter(name: "Muse", label: "MUSE", x: 360, y: 216, color: rgb(77, 163, 255)),
-        Meter(name: "Codex", label: "CODEX", x: 196, y: 508, color: rgb(216, 195, 165)),
-        Meter(name: "Pool", label: "POOL", x: 524, y: 508, color: rgb(74, 222, 128))
+        Meter(name: "Muse", label: "MUSE", x: 185, y: 213),
+        Meter(name: "Codex", label: "CODEX", x: 535, y: 213),
+        Meter(name: "cdPool", label: "cdPool", x: 185, y: 533),
+        Meter(name: "txPool", label: "txPool", x: 535, y: 533)
     ]
 
     private static let numberFormat = FloatingPointFormatStyle<Double>.number
@@ -106,7 +107,7 @@ struct SmallUsageMeters: View {
         let label: String
         let x: CGFloat
         let y: CGFloat
-        let color: Color
+        var color: Color { UsageColors.meter(for: name) }
         var id: String { name }
     }
 }

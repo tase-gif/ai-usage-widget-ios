@@ -64,8 +64,8 @@ targets:
           if match is None:
               raise SystemExit("Missing or invalid encodedFont in MeterFont.swift")
           font = base64.b64decode("".join(match[1].split()), validate=True)
-          if len(font) != 3676:
-              raise SystemExit("Expected a 3676-byte Exo 2 font")
+          if len(font) != 7368:
+              raise SystemExit("Expected a 7368-byte Exo 2 font")
           output.parent.mkdir(parents=True, exist_ok=True)
           output.write_bytes(font)
           PYTHON
