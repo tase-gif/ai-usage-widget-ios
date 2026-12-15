@@ -52,7 +52,7 @@ struct SmallUsageMeters: View {
     }
 
     static var backdrop: some View {
-        LinearGradient(colors: [rgb(13, 17, 30), rgb(24, 30, 48)],
+        LinearGradient(colors: [rgb(13, 17, 30).opacity(0.8), rgb(24, 30, 48).opacity(0.8)],
                        startPoint: .top, endPoint: .bottom)
     }
 
