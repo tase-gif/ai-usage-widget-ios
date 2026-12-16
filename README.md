@@ -29,3 +29,4 @@ swiftc Shared/UsagePayload.swift Shared/RefreshSchedule.swift Tests/ParserChecks
 
 `Collector/update_usage.py` is the replacement for `~/workspace/tools/usage-widget/update_usage.py` on the collector host. Deploy it alongside the existing `drive-state.json` to keep the Drive file ID. Run with `--local-only` to verify the resulting `usage.json` before publishing. The two percentages use the configured OVH hourly quota and the Kilo shared quota; enabled models with no known hourly quota are counted in the catalog totals only.
 
+
